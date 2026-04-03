@@ -1,0 +1,88 @@
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: 60px; /* To account for fixed header */
+  padding-bottom: 24px;
+}
+
+/* Weather card animations */
+.weather-card-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.weather-card-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+.weather-card-exit {
+  opacity: 1;
+}
+
+.weather-card-exit-active {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* Loading animation */
+.loading-spinner {
+  margin: 50px auto;
+  text-align: center;
+}
+
+/* Search bar animation */
+.search-bar {
+  transition: all 0.3s ease;
+}
+
+.search-bar:focus-within {
+  transform: scale(1.02);
+  box-shadow: 0 0 15px rgba(10, 132, 255, 0.3);
+}
+
+/* Temperature unit toggle animation */
+.unit-toggle {
+  transition: background-color 0.3s ease;
+}
+
+/* Weather icon animations */
+.weather-icon-sunny {
+  animation: pulse 2s infinite;
+}
+
+.weather-icon-rainy {
+  animation: bounce 1s infinite alternate;
+}
+
+.weather-icon-cloudy {
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-5px) translateX(5px);
+  }
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+}
